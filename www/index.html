@@ -382,7 +382,7 @@ function feedback(){const body=`Gökalp ${APP_VER} · ${platformName()} · ${LAN
  location.href='mailto:'+DESTEK+'?subject='+encodeURIComponent('Gökalp · '+t('feedback'))+'&body='+encodeURIComponent(body);toast(DESTEK);}
 function askRate(){try{CAP.Plugins.InAppReview.requestReview();}catch(e){}save.rated=true;persist();}
 const rateEligible=()=>canRate()&&!save.rated&&(save.rateAsked||0)<2;
-function afterWin(){hide('ovWin');if(rateEligible()){save.rateAsked=(save.rateAsked||0)+1;persist();show('rateBox');}else goMap();}
+function afterWin(){hide('ovWin');if(window.BildirimOrtak)BildirimOrtak.basari();if(rateEligible()){save.rateAsked=(save.rateAsked||0)+1;persist();show('rateBox');}else goMap();}
 function showWin(){$('winTtl').textContent=t(lvKey);$('winTxt').textContent=t(CLEARK[lvKey])+' '+t('gotDust')+': '+levelDust+' / '+stars.length;show('ovWin');}
 /* ---------- düğmeler ---------- */
 const on=(id,f)=>$(id).addEventListener('click',()=>{initAudio();tone(660,.05,'square',.04);f();});
@@ -1000,5 +1000,6 @@ function boot(){applyLang();yerlesTekrar();show('ovLang');requestAnimationFrame(
 </script>
 <script>/* çevrimdışı: GitHub Pages'te bir kez açılınca uçakta da oynanır */if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.Capacitor&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
+<script src="bildirim-ortak.js"></script><script src="bildirim-paket.js"></script>
 </body>
 </html>
