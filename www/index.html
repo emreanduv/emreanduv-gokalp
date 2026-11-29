@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script>
+<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Gökalp — Taslak 0.6</title>
@@ -382,7 +382,7 @@ function feedback(){const body=`Gökalp ${APP_VER} · ${platformName()} · ${LAN
  location.href='mailto:'+DESTEK+'?subject='+encodeURIComponent('Gökalp · '+t('feedback'))+'&body='+encodeURIComponent(body);toast(DESTEK);}
 function askRate(){try{CAP.Plugins.InAppReview.requestReview();}catch(e){}save.rated=true;persist();}
 const rateEligible=()=>canRate()&&!save.rated&&(save.rateAsked||0)<2;
-function afterWin(){hide('ovWin');if(window.BildirimOrtak)BildirimOrtak.basari();if(rateEligible()){save.rateAsked=(save.rateAsked||0)+1;persist();show('rateBox');}else goMap();}
+function afterWin(){hide('ovWin');if(window.BildirimOrtak)(BildirimOrtak.basari(), window.Titresim && Titresim.basari());if(rateEligible()){save.rateAsked=(save.rateAsked||0)+1;persist();show('rateBox');}else goMap();}
 function showWin(){$('winTtl').textContent=t(lvKey);$('winTxt').textContent=t(CLEARK[lvKey])+' '+t('gotDust')+': '+levelDust+' / '+stars.length;show('ovWin');}
 /* ---------- düğmeler ---------- */
 const on=(id,f)=>$(id).addEventListener('click',()=>{initAudio();tone(660,.05,'square',.04);f();});
