@@ -1,6 +1,6 @@
 # Gökalp — Yayın durumu (13 Kasım 2026)
 
-Fiyat her mağazada **1,99 $** (ücretli uygulama; reklam ve uygulama içi satın alma yok). Ad her mağazada aynı: **Gökalp**.
+Fiyat her mağazada **1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm)**; reklam yok. Tam Sürüm kilidi henüz kodda yok (G70 ⏳). Ad her mağazada aynı: **Gökalp**.
 
 ## Hazır olanlar
 - Görsel yenileme (15 Kasım 2026, Mr. Anduv! Görsel Kayıt Defteri çizgisi): piksel kareler yerine konturlu, gölgeli, ışıklı çizgi film çizimleri — Gökalp, mekanik güvercin, Erlik gölgeleri, yıldız tozu, kuyruklu yıldızlar, Yelbegen, Tepegöz, Van Gölü Canavarı, Van kedisi, han ateşleri, karolar, 7 dünyanın boyalı gökleri, HUD, başlık ve kart; ayrıca Ülker ve Yedigen'de her karede çöken çizim hatası giderildi. Yazı tipi Pixelify yerine Bungee + Rubik (internetsiz, `www/fonts`). Kaynak: `www/gorsel.js` (index.html'e gömülü). Mağaza ekran görüntüleri yeni görünümle yeniden çekilecek.

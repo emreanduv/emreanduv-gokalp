@@ -6,7 +6,7 @@
 - **Google Play'de dikkat:** Ücretsiz yayınlanan bir uygulama sonradan ücretliye çevrilemez. Gökalp ilk günden "Ücretli" açılmalı.
 
 ## Google Play Console → "Uygulamanızı ayarlayın"
-- **Uygulama mı oyun mu:** Oyun · **Ücretli** · Fiyat: 1,99 $ (Play diğer ülkeleri otomatik çevirir)
+- **Uygulama mı oyun mu:** Oyun · **Ücretsiz indirme** · Tam Sürüm (uygulama içi, tek seferlik) 1,99 $ (Play diğer ülkeleri otomatik çevirir)
 - **Uygulama erişimi:** Tüm işlevler kısıtlamasız kullanılabilir (giriş yok).
 - **Reklamlar:** Hayır.
 - **İçerik derecelendirmesi (IARC):**

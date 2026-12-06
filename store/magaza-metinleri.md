@@ -1,6 +1,6 @@
 # Gökalp — Mağaza metinleri (taslak)
 
-Ad her mağazada aynı: **Gökalp** (ek yok). Fiyat: 1,99 $. Reklam ve uygulama içi satın alma yok.
+Ad her mağazada aynı: **Gökalp** (ek yok). Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm). Reklam yok. Tam Sürüm kilidi henüz kodda yok (G70 ⏳).
 
 ## Türkçe
 
