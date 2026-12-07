@@ -1,6 +1,6 @@
 # Gökalp — Mağaza metinleri (taslak)
 
-Ad her mağazada aynı: **Gökalp** (ek yok). Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm). Reklam yok. Tam Sürüm kilidi henüz kodda yok (G70 ⏳).
+Ad her mağazada aynı: **Gökalp** (ek yok). Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde tek seferlik Tam Sürüm; ilk gök ücretsiz). Reklam yok. App Store metinlerinin güncel hâli: store/asc-metadata.json (araclar/asc_sayfa.py ile yüklenir, incelemeye göndermez).
 
 ## Türkçe
 
@@ -22,7 +22,7 @@ Retro piksel aksiyon-platform oyunu Gökalp'te kılıcını kuşan, gök haritas
 Bir Mr. Anduv! yapımıdır.
 
 **Anahtar kelimeler (App Store, 100 karakter):**
-retro,piksel,platform,aksiyon,kılıç,uzay,yerçekimi,8bit,klasik,macera,arcade,nes,zıplama
+retro,piksel,platform,aksiyon,kılıç,uzay,yerçekimi,8bit,klasik,macera,arcade,zıplama,destan,masal
 
 **Yenilikler (1.0.0):** İlk sürüm: Temir Kazık ve Ay Dede dünyaları, kılıçla dövüş, yıldız tozu.
 
@@ -46,6 +46,6 @@ In the retro pixel action-platformer Gökalp, draw your meteor-iron blade and le
 A Mr. Anduv! game.
 
 **Keywords (App Store, 100 chars):**
-retro,pixel,platformer,action,sword,space,gravity,8bit,classic,adventure,arcade,nes,jump
+retro,pixel,platformer,action,sword,space,gravity,8bit,classic,adventure,arcade,jump,legend,myth
 
 **What's new (1.0.0):** First release: Temir Kazık and Moon worlds, sword combat, star dust.
