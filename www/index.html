@@ -348,7 +348,8 @@ function toggleMenu(force){const open=force!==undefined?force:!vis('ovPause');if
 function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200);}
 function goTitle(){musOn=false;state='title';['ovPause','ovSet','ovHelp','ovWin','rateBox','ovSel'].forEach(id=>$(id).hidden=true);coachHide();coachSoft=false;show('ovTitle');}
 function goMap(){musOn=false;state='title';['ovPause','ovWin','rateBox','ovTitle'].forEach(id=>$(id).hidden=true);coachHide();coachSoft=false;show('ovSel');}
-function startGame(k){initAudio();lives=3;hide('ovTitle');hide('ovSel');startLevel(k);}
+/* Tam Sürüm (G70, 1,99 $): ilk dünya (Temir Kazık) açık; sonraki dünyalar tek seferlik Tam Sürüm'le. Kilit dünya seçilirken, oyunun ortasında değil. Ortak: tam-surum.js */
+function startGame(k){initAudio();if(ORDER.indexOf(k)>0&&window.TamSurum&&TamSurum.kilitVar()){TamSurum.ac(()=>startGame(k),null,!!save.cleared.tk);return;}lives=3;hide('ovTitle');hide('ovSel');startLevel(k);}
 /* ---------- rehber (ipucu kartları) ---------- */
 function coachTick(){
  if(state!=='play'||coachOn)return;
@@ -1001,6 +1002,6 @@ function boot(){applyLang();yerlesTekrar();show('ovLang');requestAnimationFrame(
 </script>
 <script>/* çevrimdışı: GitHub Pages'te bir kez açılınca uçakta da oynanır */if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.Capacitor&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
-<script src="bildirim-ortak.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
+<script src="bildirim-ortak.js"></script><script src="tam-surum.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
 </body>
 </html>
