@@ -27,3 +27,4 @@ BildirimOrtak.kur({
   kayitAnahtari: /^gokalp_v1$/,
   renk: { zemin: '#12142a', yazi: '#eef0ff', vurgu: '#8fb4ff' }
 });
+if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'gokalp', dil: () => { try { return (JSON.parse(localStorage.getItem('gokalp_v1') || '{}').lang) === 'en' ? 'en' : 'tr'; } catch (e) { return 'tr'; } }, menuDugmesi: '#bSet', ayarSatiri: '#setHelp', renk: { zemin: '#12142a', yazi: '#eef0ff', vurgu: '#8fb4ff' } });
