@@ -132,13 +132,14 @@
     });
   }
   function yenile() {
-    eklenenler = eklenenler.filter(function (x) { return x.d.isConnected; });
+    eklenenler = eklenenler.filter(function (x) { return (x.kap || x.d).isConnected; });
     var gizli = !satisVar() || !!oku().tam;
     eklenenler.forEach(function (x) {
       var t = x.geri ? T('geri') : T('dugme');
       if (x.d.textContent !== t) x.d.textContent = t;
-      if (x.d.hidden !== gizli) x.d.hidden = gizli;
-      x.d.style.display = gizli ? 'none' : '';
+      var g = x.kap || x.d;
+      if (g.hidden !== gizli) g.hidden = gizli;
+      g.style.display = gizli ? 'none' : '';
     });
   }
   function ekle(sec, menu) {
@@ -146,20 +147,32 @@
     Array.prototype.forEach.call(document.querySelectorAll(sec), function (b) {
       if (b.classList.contains('tsEk') || b.classList.contains('vtEk')) return;
       // bu çapaya eklediklerimiz hâlâ yerindeyse bir şey yapma (başka eklentilerin düğmeleri araya girebilir)
-      if (b._tsEk && b._tsEk.every(function (e) { return e.isConnected && e.parentNode === b.parentNode; })) return;
+      if (b._tsEk && b._tsEk.every(function (e) { return e.isConnected; })) return;
       if (b._tsEk) b._tsEk.forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
+      // Ayarlar'da çapa kendi satırında tek başınaysa (Vitrin'in kuralı) satırın kopyasını ekle, satırın içine girme
+      var satir = b.parentElement, tek = true;
+      if (!menu && satir && satir !== document.body) {
+        var dugmeler = satir.querySelectorAll('button,a,[role=button]').length;
+        tek = dugmeler > 1 || !satir.children.length || satir.children.length > 3;
+      }
+      var cap = tek ? b : satir;
       var yap = function (geri) {
-        var k = b.cloneNode(false); temizle(k); k.classList.add('tsEk');
+        var kap = cap.cloneNode(!tek); temizle(kap); kap.classList.add('tsEk');
+        var k = tek ? kap : (kap.querySelector('button,a,[role=button]') || kap);
+        if (!tek) Array.prototype.forEach.call(kap.querySelectorAll('button,a,[role=button]'), function (x) { if (x !== k) x.remove(); });
         k.addEventListener('click', function (e) {
           e.preventDefault(); e.stopImmediatePropagation();
           if (geri) { k.textContent = T('baglan'); geriYukle().then(function (ok) { k.textContent = ok ? T('geriTamam') : T('yok'); setTimeout(yenile, 2200); }); }
           else ac(null, null, false);
         }, true);
-        eklenenler.push({ d: k, geri: geri }); return k;
+        eklenenler.push({ d: k, kap: kap, geri: geri }); return kap;
       };
       // Vitrin'in (Diğer oyunlarımız) düğmeleri çapaya yapışık durur; onların düzenini bozmamak için arkalarına/önlerine gir
       if (menu) { var son = b; while (son.nextElementSibling && son.nextElementSibling.classList.contains('vtEk')) son = son.nextElementSibling; var m = yap(false); b.parentNode.insertBefore(m, son.nextSibling); b._tsEk = [m]; }
-      else { var ilk = b; while (ilk.previousElementSibling && ilk.previousElementSibling.classList.contains('vtEk')) ilk = ilk.previousElementSibling; var a1 = yap(false), a2 = yap(true); b.parentNode.insertBefore(a1, ilk); b.parentNode.insertBefore(a2, ilk); b._tsEk = [a1, a2]; }
+      else {
+        var ilk = cap; while (ilk.previousElementSibling && ilk.previousElementSibling.classList.contains('vtEk')) ilk = ilk.previousElementSibling;
+        var a1 = yap(false), a2 = yap(true); ilk.parentNode.insertBefore(a1, ilk); ilk.parentNode.insertBefore(a2, ilk); b._tsEk = [a1, a2];
+      }
     });
     yenile();
   }
