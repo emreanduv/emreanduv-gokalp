@@ -29,7 +29,7 @@ for loc,m in meta.items():
 ar=api('GET',f'v1/appInfos/{IID}/ageRatingDeclaration')
 if ar:
     cur=ar['data']['attributes']; new={}
-    BOOL={'advertising','gambling','lootBox','messagingAndChat','parentalControls','ageAssurance','healthOrWellnessTopics','unrestrictedWebAccess','userGeneratedContent','socialMedia','socialMediaAgeRestricted'}
+    BOOL={'advertising','gambling','lootBox','messagingAndChat','parentalControls','ageAssurance','healthOrWellnessTopics','unrestrictedWebAccess','userGeneratedContent','socialMedia','socialMediaAgeRestricted','datingAndRelationships','sharedLocation'}
     ATLA={'ageRatingOverride','ageRatingOverrideV2','koreaAgeRatingOverride','kidsAgeBand','developerAgeRatingInfoUrl','gracRatingClassificationNumber'}
     for k,v in cur.items():
         if k in ATLA: continue
