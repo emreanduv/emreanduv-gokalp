@@ -47,6 +47,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 #coach{position:absolute;left:8px;right:8px;top:24px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px;background:rgba(5,8,26,.93);border:2px solid var(--gold);border-radius:10px;color:var(--cream);font-size:14px;line-height:1.4;text-align:center}
 #coach[hidden]{display:none}
 #coach.soft{pointer-events:none;background:rgba(5,8,26,.8)}
+#coachSkip{font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer;pointer-events:auto}
 #toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(5,8,26,.92);border:1px solid var(--gold);color:var(--cream);font-size:13px;white-space:nowrap}
 #toast[hidden]{display:none}
 .tp-odak{outline:3px solid #fff3c0!important;outline-offset:3px}
@@ -132,7 +133,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
     <button class="mb sm" id="rIdea" type="button" data-t="idea"></button>
     <button class="mb sm" id="rLater" type="button" data-t="later"></button>
   </div>
-  <div id="coach" hidden><div id="coachTxt"></div><button class="mb sm" id="coachOk" type="button" data-t="ok"></button></div>
+  <div id="coach" hidden><div id="coachTxt"></div><button class="mb sm" id="coachOk" type="button" data-t="ok"></button><span id="coachSkip" role="button" tabindex="0" data-t="tipSkip"></span></div>
   <div id="toast" hidden></div>
 </div></div>
 <script>
@@ -272,13 +273,13 @@ const APP_VER='0.6.0';
 const AR_L='◀︎',AR_R='▶︎';
 const L10={
 tr:{share:'Arkadaşına öner',subtitle:'Yıldızlar arasında bir alp',map:'Gök Haritası',help:'Nasıl Oynanır',settings:'Ayarlar',back:'Geri',pause:'Mola',resume:'Devam',restart:'Bölümü baştan başlat',toMap:'Haritaya dön',home:'Ana menü',
- langBtn:'Dil: Türkçe',soundOn:'Ses: Açık',soundOff:'Ses: Kapalı',rate:'Puan ver',feedback:'Bize yaz',erase:'Verilerimi sil',eraseSure:'Emin misin? Tekrar dokun',close:'Kapat',ok:'Tamam',resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',
+ langBtn:'Dil: Türkçe',soundOn:'Ses: Açık',soundOff:'Ses: Kapalı',rate:'Puan ver',feedback:'Bize yaz',erase:'Verilerimi sil',eraseSure:'Emin misin? Tekrar dokun',close:'Kapat',ok:'Tamam',tipSkip:'Rehberi atla',tipSkipped:'Rehber kapatıldı. Nasıl Oynanır ekranından baştan açabilirsin.',resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',
  shareWin:'Paylaş',continue:'Devam',rateQ:'Gökalp\'i beğendin mi?',idea:'Önerim var',later:'Sonra',copied:'Metin kopyalandı',shareText:'Gökalp: kılıcı göktaşı demirinden bir alpin gökten göğe piksel yolculuğu. Bir Mr. Anduv! yapımı.',
  draft:'Sürüm 1.0',kp:'Kapadokya',clearKp:'Balonla peribacalarının üstüne çıktın! Kapadokya göğü açıldı.',locked:'🔒 Önceki göğü tamamla',next:'▶︎ Sıradaki',co:'Çolpan',gg:'Gök Göl',light:'Yerçekimi: hafif',water:'Yerçekimi: normal · su',clearCo:'Çolpan\'ın şafak kapısına ulaştın! Tan yıldızı doğdu.',clearGg:'Van Gölü Canavarı göle çekildi! Van kedisi seni kapıda bekliyor.',vgc:'VAN GÖLÜ CANAVARI',vgcWait:'Gölde bir şey kıpırdıyor…',yd:'Yedigen',heavy:'Yerçekimi: ağır',clearYd:'Tepegöz devrildi! Yedigen\'in yedi yıldızı yandı.',tepe:'TEPEGÖZ',tepeWait:'Tepegöz bekliyor!',mid:'Yerçekimi: orta',clearUl:'Yelbegen yenildi! Ülker\'in yedi yıldızı yeniden parladı.',yel:'Yelbegen bekliyor!',boss:'YELBEGEN',dust:'Yıldız tozu',hp:'CAN',normal:'Yerçekimi: normal',low:'Yerçekimi: düşük',done:'✓ tamam',soon:'Yakında',tk:'Temir Kazık',ay:'Ay Dede',ul:'Ülker',ulSub:'7 ada · yakında',
  clearTk:'Temir Kazık\'a ulaştın! Gök yolu açıldı.',clearAy:'Hoca\'nın kuyusuna ulaştın! Ay Dede kuyudan kurtuldu.',gotDust:'Toplanan yıldız tozu',
  over1:'Yol bitmedi!',over2:'Gökalp yeniden doğrulur.',over3:'A: yeniden dene',ready:'Hazır ol!'},
 en:{share:'Tell a friend',subtitle:'A hero among the stars',map:'Sky Map',help:'How to Play',settings:'Settings',back:'Back',pause:'Paused',resume:'Resume',restart:'Restart level',toMap:'Back to map',home:'Main menu',
- langBtn:'Language: English',soundOn:'Sound: On',soundOff:'Sound: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',close:'Close',ok:'OK',resetGuide:'Show the guide again',guideReset:'The guide will show again',
+ langBtn:'Language: English',soundOn:'Sound: On',soundOff:'Sound: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',close:'Close',ok:'OK',tipSkip:'Skip the guide',tipSkipped:'Guide turned off. You can turn it back on from How to Play.',resetGuide:'Show the guide again',guideReset:'The guide will show again',
  shareWin:'Share',continue:'Continue',rateQ:'Enjoying Gökalp?',idea:'I have a suggestion',later:'Later',copied:'Text copied',shareText:'Gökalp: a pixel journey from sky to sky with a meteor-iron blade. A Mr. Anduv! game.',
  draft:'Version 1.0',kp:'Cappadocia',clearKp:'You rode the balloons above the fairy chimneys! Cappadocia\'s sky is open.',locked:'🔒 Clear the previous sky',next:'▶︎ Next',co:'Çolpan',gg:'Sky Lake',light:'Gravity: light',water:'Gravity: normal · water',clearCo:'You reached Çolpan\'s dawn gate! The morning star has risen.',clearGg:'The Lake Van Monster sank back into the lake! A Van cat waits for you at the gate.',vgc:'LAKE VAN MONSTER',vgcWait:'Something stirs in the lake…',yd:'Yedigen',heavy:'Gravity: heavy',clearYd:'Tepegöz has fallen! The seven stars of Yedigen are lit.',tepe:'TEPEGÖZ',tepeWait:'Tepegöz awaits!',mid:'Gravity: medium',clearUl:'Yelbegen is defeated! The seven stars of Ülker shine again.',yel:'Yelbegen awaits!',boss:'YELBEGEN',dust:'Star dust',hp:'HP',normal:'Gravity: normal',low:'Gravity: low',done:'✓ cleared',soon:'Coming soon',tk:'Temir Kazık',ay:'Ay Dede',ul:'Ülker',ulSub:'7 islands · coming soon',
  clearTk:'You reached Temir Kazık! The sky road is open.',clearAy:'You reached Hodja\'s well! The Moon is free.',gotDust:'Star dust collected',
@@ -374,6 +375,8 @@ function showTip(k){coachOn=true;$('coachTxt').innerHTML=TIPS[LANG][k];$('coachO
 function coachHide(){$('coach').hidden=true;coachOn=false;}
 function markSeen(k){if(!seen(k)){save.rh.push(k);persist();}}
 $('coachOk').addEventListener('click',()=>{markSeen($('coach').dataset.k);coachHide();prev.a=1;});
+/* test ekibi (Testers Community, Kervan Yolu raporu, G124): Rehberi atla bütün ipuçlarını görülmüş sayar; Nasıl Oynanır → Rehberi baştan göster geri açar */
+$('coachSkip').addEventListener('click',e=>{e.stopPropagation();for(const k of Object.keys(TIPS.tr).concat(['kontrol']))if(!seen(k))save.rh.push(k);persist();coachSoft=false;coachHide();prev.a=1;toast(t('tipSkipped'));});
 /* ---------- paylaş, puan, görüş, sil ---------- */
 const DESTEK='emreanduvart@gmail.com';
 async function shareGame(extra){const text=(extra?extra+' ':'')+t('shareText');
