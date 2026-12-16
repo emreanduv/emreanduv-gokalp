@@ -109,6 +109,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
     <h2 data-t="settings"></h2>
     <button class="mb sm" id="setLang" type="button"></button>
     <button class="mb sm" id="setSound" type="button"></button>
+    <button class="mb sm" id="setDisMz" type="button"></button>
     <button class="mb sm" id="setRate" type="button">★ <span data-t="rate"></span></button>
     <button class="mb sm" id="setFeed" type="button">✉ <span data-t="feedback"></span></button>
     <button class="mb sm" id="setHelp" type="button">❓ <span data-t="help"></span></button>
@@ -265,7 +266,7 @@ const MELS={kp:['G4',0,'A4','B4','D5',0,'B4','A4','G4',0,'E4',0,'D4','E4','G4',0
  ay:['A4',0,0,'E4','A4',0,'C5',0,'B4',0,'G4',0,'E4',0,0,0,'F4',0,0,'C4','F4',0,'A4',0,'G4',0,'E4',0,'D4',0,0,0]};
 let musOn=false,musStep=0,musNext=0;
 function startMusic(){if(!AC)return;musOn=true;musStep=0;musNext=AC.currentTime+.05;}
-function musicTick(){if(!AC||!musOn||!save.sound||uiPaused())return;const ML=MELS[lvKey]||MELS.tk,st=lvKey==='ay'?.24:.2;if(musNext<AC.currentTime)musNext=AC.currentTime+.02;
+function musicTick(){if(window.SesKurtarici&&SesKurtarici.disMuzik&&SesKurtarici.disMuzik())return;if(!AC||!musOn||!save.sound||uiPaused())return;const ML=MELS[lvKey]||MELS.tk,st=lvKey==='ay'?.24:.2;if(musNext<AC.currentTime)musNext=AC.currentTime+.02;
  while(musNext<AC.currentTime+.2){const n=ML[musStep%ML.length];if(n)noteAt(NT[n],musNext,st*.9,'triangle',.05);if(musStep%4===0)noteAt(73.42,musNext,st*1.8,'square',.02);musStep++;musNext+=st;}}
 
 /* ---------- dil (her açılışta ilk ekranda sorulur) ---------- */
@@ -273,19 +274,19 @@ const APP_VER='0.6.0';
 const AR_L='◀︎',AR_R='▶︎';
 const L10={
 tr:{share:'Arkadaşına öner',subtitle:'Yıldızlar arasında bir alp',map:'Gök Haritası',help:'Nasıl Oynanır',settings:'Ayarlar',back:'Geri',pause:'Mola',resume:'Devam',restart:'Bölümü baştan başlat',toMap:'Haritaya dön',home:'Ana menü',
- langBtn:'Dil: Türkçe',soundOn:'Ses: Açık',soundOff:'Ses: Kapalı',rate:'Puan ver',feedback:'Bize yaz',erase:'Verilerimi sil',eraseSure:'Emin misin? Tekrar dokun',close:'Kapat',ok:'Tamam',tipSkip:'Rehberi atla',tipSkipped:'Rehber kapatıldı. Nasıl Oynanır ekranından baştan açabilirsin.',resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',
+ langBtn:'Dil: Türkçe',mzOto:'🎧 Kendi müziğim: Otomatik',mzHep:'🎧 Kendi müziğim: Her zaman',soundOn:'Ses: Açık',soundOff:'Ses: Kapalı',rate:'Puan ver',feedback:'Bize yaz',erase:'Verilerimi sil',eraseSure:'Emin misin? Tekrar dokun',close:'Kapat',ok:'Tamam',tipSkip:'Rehberi atla',tipSkipped:'Rehber kapatıldı. Nasıl Oynanır ekranından baştan açabilirsin.',resetGuide:'Rehberi baştan göster',guideReset:'Rehber baştan gösterilecek',
  shareWin:'Paylaş',continue:'Devam',rateQ:'Gökalp\'i beğendin mi?',idea:'Önerim var',later:'Sonra',copied:'Metin kopyalandı',shareText:'Gökalp: kılıcı göktaşı demirinden bir alpin gökten göğe piksel yolculuğu. Bir Mr. Anduv! yapımı.',
  draft:'Sürüm 1.0',kp:'Kapadokya',clearKp:'Balonla peribacalarının üstüne çıktın! Kapadokya göğü açıldı.',locked:'🔒 Önceki göğü tamamla',next:'▶︎ Sıradaki',co:'Çolpan',gg:'Gök Göl',light:'Yerçekimi: hafif',water:'Yerçekimi: normal · su',clearCo:'Çolpan\'ın şafak kapısına ulaştın! Tan yıldızı doğdu.',clearGg:'Van Gölü Canavarı göle çekildi! Van kedisi seni kapıda bekliyor.',vgc:'VAN GÖLÜ CANAVARI',vgcWait:'Gölde bir şey kıpırdıyor…',yd:'Yedigen',heavy:'Yerçekimi: ağır',clearYd:'Tepegöz devrildi! Yedigen\'in yedi yıldızı yandı.',tepe:'TEPEGÖZ',tepeWait:'Tepegöz bekliyor!',mid:'Yerçekimi: orta',clearUl:'Yelbegen yenildi! Ülker\'in yedi yıldızı yeniden parladı.',yel:'Yelbegen bekliyor!',boss:'YELBEGEN',dust:'Yıldız tozu',hp:'CAN',normal:'Yerçekimi: normal',low:'Yerçekimi: düşük',done:'✓ tamam',soon:'Yakında',tk:'Temir Kazık',ay:'Ay Dede',ul:'Ülker',ulSub:'7 ada · yakında',
  clearTk:'Temir Kazık\'a ulaştın! Gök yolu açıldı.',clearAy:'Hoca\'nın kuyusuna ulaştın! Ay Dede kuyudan kurtuldu.',gotDust:'Toplanan yıldız tozu',
  over1:'Yol bitmedi!',over2:'Gökalp yeniden doğrulur.',over3:'A: yeniden dene',ready:'Hazır ol!'},
 en:{share:'Tell a friend',subtitle:'A hero among the stars',map:'Sky Map',help:'How to Play',settings:'Settings',back:'Back',pause:'Paused',resume:'Resume',restart:'Restart level',toMap:'Back to map',home:'Main menu',
- langBtn:'Language: English',soundOn:'Sound: On',soundOff:'Sound: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',close:'Close',ok:'OK',tipSkip:'Skip the guide',tipSkipped:'Guide turned off. You can turn it back on from How to Play.',resetGuide:'Show the guide again',guideReset:'The guide will show again',
+ langBtn:'Language: English',mzOto:'🎧 My own music: Auto',mzHep:'🎧 My own music: Always',soundOn:'Sound: On',soundOff:'Sound: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',close:'Close',ok:'OK',tipSkip:'Skip the guide',tipSkipped:'Guide turned off. You can turn it back on from How to Play.',resetGuide:'Show the guide again',guideReset:'The guide will show again',
  shareWin:'Share',continue:'Continue',rateQ:'Enjoying Gökalp?',idea:'I have a suggestion',later:'Later',copied:'Text copied',shareText:'Gökalp: a pixel journey from sky to sky with a meteor-iron blade. A Mr. Anduv! game.',
  draft:'Version 1.0',kp:'Cappadocia',clearKp:'You rode the balloons above the fairy chimneys! Cappadocia\'s sky is open.',locked:'🔒 Clear the previous sky',next:'▶︎ Next',co:'Çolpan',gg:'Sky Lake',light:'Gravity: light',water:'Gravity: normal · water',clearCo:'You reached Çolpan\'s dawn gate! The morning star has risen.',clearGg:'The Lake Van Monster sank back into the lake! A Van cat waits for you at the gate.',vgc:'LAKE VAN MONSTER',vgcWait:'Something stirs in the lake…',yd:'Yedigen',heavy:'Gravity: heavy',clearYd:'Tepegöz has fallen! The seven stars of Yedigen are lit.',tepe:'TEPEGÖZ',tepeWait:'Tepegöz awaits!',mid:'Gravity: medium',clearUl:'Yelbegen is defeated! The seven stars of Ülker shine again.',yel:'Yelbegen awaits!',boss:'YELBEGEN',dust:'Star dust',hp:'HP',normal:'Gravity: normal',low:'Gravity: low',done:'✓ cleared',soon:'Coming soon',tk:'Temir Kazık',ay:'Ay Dede',ul:'Ülker',ulSub:'7 islands · coming soon',
  clearTk:'You reached Temir Kazık! The sky road is open.',clearAy:'You reached Hodja\'s well! The Moon is free.',gotDust:'Star dust collected',
  over1:'The road goes on!',over2:'Gökalp rises again.',over3:'A: try again',ready:'Get ready!'}};
 const TIPS={
-tr:{kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> kılıç`,
+tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube’da müzik açıkken oyuna geç, müziğin durmaz; oyunun müziği susar, efektler karışır. <b>Ayarlar › Kendi müziğim › Her zaman</b> ile oyun müziği hep kapalı kalır.',kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> kılıç`,
  golge:'<b>Güvercin:</b> Bu bir <b>Erlik gölgesi</b>! Değerse canın gider. <b>B</b> ile kılıcını savur.',
  kuyruk:'<b>Kuyruklu yıldız</b> gökten iniyor! Yolundan çekil ya da kılıçla parçala.',
  toz:'<b>Yıldız tozu</b>: topla! Bütün gök yolunda 1923 tane var.',
@@ -300,7 +301,7 @@ tr:{kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: dah
  han:'<b>Han ateşi</b>: yak! Düşersen son yaktığın ateşten başlarsın. Yedisi yanınca Yedigen\'in yıldızları da yanar.',
  tepegoz:'<b>Güvercin:</b> <b>Tepegöz</b>! Kılıç bedenine işlemez. Hücum edip duvara çarpınca sersemler, başı eğilir: o an tek gözüne vur!',
  yelbegen:'<b>Güvercin:</b> <b>Yelbegen</b>! Başlarına kılıçla vur, her başa iki darbe. Attığı kayalara dikkat, kılıçla da kırılırlar.'},
-en:{kontrol:`<b>${AR_L} ${AR_R}</b> walk · <b>A</b> jump (hold: higher) · <b>B</b> sword`,
+en:{muzik:'<b>Your own music:</b> start Spotify or YouTube, then switch to the game and your music keeps playing; the game music goes quiet, effects mix in. <b>Settings › My own music › Always</b> keeps it off for good.',kontrol:`<b>${AR_L} ${AR_R}</b> walk · <b>A</b> jump (hold: higher) · <b>B</b> sword`,
  golge:'<b>Dove:</b> That\'s an <b>Erlik shade</b>! Its touch hurts. Swing your sword with <b>B</b>.',
  kuyruk:'A <b>comet</b> is falling! Dodge it or smash it with your sword.',
  toz:'<b>Star dust</b>: collect it! There are 1923 along the sky road.',
@@ -315,14 +316,14 @@ en:{kontrol:`<b>${AR_L} ${AR_R}</b> walk · <b>A</b> jump (hold: higher) · <b>B
  han:'<b>Han fire</b>: light it! If you fall, you restart from the last fire you lit. Light all seven and Yedigen\'s stars shine.',
  tepegoz:'<b>Dove:</b> <b>Tepegöz</b>! Your blade can\'t pierce its body. When it charges into a wall it gets dazed and lowers its head: strike its single eye!',
  yelbegen:'<b>Dove:</b> <b>Yelbegen</b>! Strike its heads with your sword, two blows each. Watch the rocks; your sword breaks them too.'}};
-const TIP_ORDER=['kontrol','golge','kuyruk','toz','yercekimi','asansor','han','isik','yuzme','balon','karanlik','yelbegen','tepegoz','canavar','hedef'];
+const TIP_ORDER=['kontrol','muzik','golge','kuyruk','toz','yercekimi','asansor','han','isik','yuzme','balon','karanlik','yelbegen','tepegoz','canavar','hedef'];
 let LANG=save.lang||'tr';
 const t=k=>(L10[LANG][k]??L10.tr[k]??k);
 const seen=k=>save.rh.includes(k);
 function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t);});refreshUI();}
 function refreshUI(){
  $('bMusic').textContent=save.sound?'♪':'✕';
- $('setLang').textContent=t('langBtn');$('setSound').textContent=save.sound?t('soundOn'):t('soundOff');
+ $('setLang').textContent=t('langBtn');$('setSound').textContent=save.sound?t('soundOn'):t('soundOff');{const k=window.SesKurtarici;$('setDisMz').hidden=!(k&&k.disMuzikAyar);if(k&&k.disMuzikAyar)$('setDisMz').textContent=k.disMuzikAyar()==='acik'?t('mzHep'):t('mzOto');}
  $('setErase').textContent=eraseArm?t('eraseSure'):t('erase');$('setRate').hidden=!canRate();
  $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('');
  $('selDust').textContent=`✦ ${t('dust')}: ${totalDust()} / 1923`;
@@ -401,6 +402,8 @@ on('pHelp',()=>{retTo='ovPause';hide('ovPause');show('ovHelp');});on('pSet',()=>
 on('pMap',()=>goMap());on('pHome',()=>goTitle());
 on('setLang',()=>{LANG=LANG==='tr'?'en':'tr';save.lang=LANG;persist();applyLang();});
 on('setSound',()=>{save.sound=!save.sound;persist();refreshUI();});
+// Kendi müziğinle oyna (G140): Otomatik = Spotify/YouTube çalıyorsa oyun müziği susar; Her zaman = hiç çalmaz; efektler karışarak sürer
+on('setDisMz',()=>{const k=window.SesKurtarici;if(k&&k.disMuzikAyar)k.disMuzikAyar(k.disMuzikAyar()==='acik'?'oto':'acik');refreshUI();});
 on('setRate',()=>askRate());on('setFeed',()=>feedback());
 on('setHelp',()=>{hide('ovSet');show('ovHelp');});
 on('setErase',()=>{if(!eraseArm){eraseArm=true;refreshUI();setTimeout(()=>{eraseArm=false;refreshUI();},4000);return;}try{localStorage.removeItem('gokalp_v1');}catch(e){}location.reload();});
