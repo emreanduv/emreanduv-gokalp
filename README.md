@@ -1,5 +1,13 @@
 # Gökalp
 
+<!-- mr-anduv:bas -->
+> **Tulpar'ın kardeşi, piksel aksiyon platform oyunu. iOS ve Android.**
+>
+> [Gizlilik](https://emreanduv.github.io/gokalp/gizlilik.html) · [Bütün oyunlarımız](https://emreanduv.github.io/)
+>
+> Fiyat: 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm), reklamsız. *Bir Mr. Anduv! yapımıdır.*
+<!-- mr-anduv:son -->
+
 Piksel grafikli, yandan görünümlü aksiyon-platform oyunu. Kılıcı göktaşı demirinden bir alp, mekanik bir posta güverciniyle gök haritasında dünyadan dünyaya atlar; her dünyanın yerçekimi farklıdır. Yol boyunca 1923 yıldız tozu saklıdır. Reklamsız, internetsiz, veri toplamaz. Fiyat: 1,99 $.
 
 Bir Mr. Anduv! yapımıdır.
