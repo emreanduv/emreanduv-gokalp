@@ -243,6 +243,44 @@ WORLDS.kp={grav:.34,jump:-5.6,W:100,goal:96,dark:[40,64],
   stars:[[5,10],[15,6],[23,4],[31,7],[44,11],[50,11],[54,11],[60,11],[69,4],[75,3],[81,3],[90,4],[94,4]],
   foes:[[48,11],[57,11],[36,12]],movers:[[69,12,2,6,12,'y'],[75,9,2,4,11,'y'],[81,8,2,4,10,'y']],cometV:[-1.2,1]};
 const ORDER=['tk','ay','ul','yd','co','gg','kp'];
+/* YILDIZ YOLU (Emre'nin kuralı: her oyun 1923 bölüm). Yedi gök hikâyesi (Rad Gravity'ye sadık) aynen kalır; yanında
+   1923 bölümlük Yıldız Yolu: her 38 bölüm bir göğün yerçekimi ve görünüşüyle, bölümler tohumla kurulur. Her boşluk ve
+   basamak o göğün zıplama fiziğiyle benzetilerek denetlenir: aşılamayan bölüm üretilmez. Zorluk 1923'e doğru yavaşça artar. */
+const MEYDAN=1923,HIKAYE=ORDER.length;
+function zipla(w){ // tam basılı zıplamanın yörüngesi: [x px, yükselme px] (koşarak, en hızlı 1.9)
+  const yol=[];let vy=w.jump,y=0,x=0,jh=14;
+  for(let f=0;f<400;f++){let g=w.grav;if(jh>0&&vy<0){g*=.5;jh--;}vy=Math.min(vy+g,7);y+=vy;x+=1.9;yol.push([x,-y]);if(y>0&&vy>0)break;}
+  return yol;}
+const ZIP={};ORDER.forEach(k=>ZIP[k]=zipla(WORLDS[k]));
+// gap boşluk karo, up yükselme karo (eksi: iniş): %70 güven payıyla aşılır mı?
+function asilir(k,gap,up){const need=(gap+1)*T,h=up*T+6;for(const [x,y] of ZIP[k])if(x*.7>=need&&y>=h)return true;return false;}
+// hedefi zeminde (13. sırada) olan gökler: Temir Kazık, Ay, Ülker, Çolpan (Kapadokya, Göl ve Yedigöller'in hedefi havada/suda)
+const MEYDAN_GOK=['tk','ay','ul','co'];
+function meydanGok(i){return MEYDAN_GOK[Math.floor(i/38)%MEYDAN_GOK.length];}
+function meydanKur(i){
+  const k=meydanGok(i),w=WORLDS[k],d=i/(MEYDAN-1),r=rnd(i*7919+1923),ri=(a,b)=>a+Math.floor(r()*(b-a+1));
+  const W=Math.min(112,64+Math.floor(36*d)+ri(0,10));
+  const rects=[],stars=[],foes=[];let x=0,row=13;
+  rects.push([0,row,8,15-row]);x=8;
+  while(x<W-16){
+    let gap=0,up=0,tries=0;
+    do{gap=ri(1,1+Math.floor(3*d+r()*1.5));up=ri(-2,Math.min(3,1+Math.floor(2*d)));if(row-up<7)up=row-7;if(row-up>13)up=row-13;tries++;}
+    while(!asilir(k,gap,up)&&tries<30);
+    if(!asilir(k,gap,up)){gap=1;up=0;}
+    for(let s2=0;s2<3&&gap>1;s2++)stars.push([x+Math.floor(gap/2),row-up-3-s2%2]);
+    x+=gap;row-=up;
+    const len=Math.max(3,ri(Math.max(3,Math.round(7-3*d)),Math.round(10-3*d)));
+    rects.push([x,row,len,15-row]);
+    if(len>=4&&r()<.18+.42*d)foes.push([x+ri(2,len-2),row-1]);
+    if(r()<.55)stars.push([x+ri(0,len-1),row-2]);
+    x+=len;
+  }
+  // son düzlük ve hedef: aşılabilir son boşluk
+  let g2=ri(1,2);while(g2>0&&!asilir(k,g2,13-row))g2--;
+  if(13-row>0&&!asilir(k,g2,13-row)){rects.push([x,row,W-x,15-row]);}else{x+=g2;rects.push([x,13,Math.max(10,W-x),2]);}
+  const WW=Math.max(W,x+10);
+  return{grav:w.grav,jump:w.jump,W:WW,goal:WW-3,rects,stars,foes,cometV:w.cometV,meydan:i};
+}
 const GRAVK={tk:'normal',ay:'low',ul:'mid',yd:'heavy',co:'light',gg:'water',kp:'normal'},CLEARK={tk:'clearTk',ay:'clearAy',ul:'clearUl',yd:'clearYd',co:'clearCo',gg:'clearGg',kp:'clearKp'};
 const isOpen=k=>{const i=ORDER.indexOf(k);return i<=0||!!save.cleared[ORDER[i-1]];};
 const BOSSN={yelbegen:'boss',tepegoz:'tepe',canavar:'vgc'},BOSSW={yelbegen:'yel',tepegoz:'tepeWait',canavar:'vgcWait'};
@@ -278,13 +316,13 @@ tr:{share:'Arkadaşına öner',subtitle:'Yıldızlar arasında bir alp',map:'Gö
  shareWin:'Paylaş',continue:'Devam',rateQ:'Gökalp\'i beğendin mi?',idea:'Önerim var',later:'Sonra',copied:'Metin kopyalandı',shareText:'Gökalp: kılıcı göktaşı demirinden bir alpin gökten göğe piksel yolculuğu. Bir Mr. Anduv! yapımı.',
  draft:'Sürüm 1.0',kp:'Kapadokya',clearKp:'Balonla peribacalarının üstüne çıktın! Kapadokya göğü açıldı.',locked:'🔒 Önceki göğü tamamla',next:'▶︎ Sıradaki',co:'Çolpan',gg:'Gök Göl',light:'Yerçekimi: hafif',water:'Yerçekimi: normal · su',clearCo:'Çolpan\'ın şafak kapısına ulaştın! Tan yıldızı doğdu.',clearGg:'Van Gölü Canavarı göle çekildi! Van kedisi seni kapıda bekliyor.',vgc:'VAN GÖLÜ CANAVARI',vgcWait:'Gölde bir şey kıpırdıyor…',yd:'Yedigen',heavy:'Yerçekimi: ağır',clearYd:'Tepegöz devrildi! Yedigen\'in yedi yıldızı yandı.',tepe:'TEPEGÖZ',tepeWait:'Tepegöz bekliyor!',mid:'Yerçekimi: orta',clearUl:'Yelbegen yenildi! Ülker\'in yedi yıldızı yeniden parladı.',yel:'Yelbegen bekliyor!',boss:'YELBEGEN',dust:'Yıldız tozu',hp:'CAN',normal:'Yerçekimi: normal',low:'Yerçekimi: düşük',done:'✓ tamam',soon:'Yakında',tk:'Temir Kazık',ay:'Ay Dede',ul:'Ülker',ulSub:'7 ada · yakında',
  clearTk:'Temir Kazık\'a ulaştın! Gök yolu açıldı.',clearAy:'Hoca\'nın kuyusuna ulaştın! Ay Dede kuyudan kurtuldu.',gotDust:'Toplanan yıldız tozu',
- over1:'Yol bitmedi!',over2:'Gökalp yeniden doğrulur.',over3:'A: yeniden dene',ready:'Hazır ol!'},
+ over1:'Yol bitmedi!',over2:'Gökalp yeniden doğrulur.',over3:'A: yeniden dene',ready:'Hazır ol!',meydan:'Yıldız Yolu',meydanKilit:'🔒 Önce Temir Kazık göğünü tamamla',meydanSon:'Yıldız Yolu\'nun 1923 bölümünü bitirdin!'},
 en:{share:'Tell a friend',subtitle:'A hero among the stars',map:'Sky Map',help:'How to Play',settings:'Settings',back:'Back',pause:'Paused',resume:'Resume',restart:'Restart level',toMap:'Back to map',home:'Main menu',
  langBtn:'Language: English',mzOto:'🎧 My own music: Auto',mzHep:'🎧 My own music: Always',soundOn:'Sound: On',soundOff:'Sound: Off',rate:'Rate the game',feedback:'Write to us',erase:'Delete my data',eraseSure:'Sure? Tap again',close:'Close',ok:'OK',tipSkip:'Skip the guide',tipSkipped:'Guide turned off. You can turn it back on from How to Play.',resetGuide:'Show the guide again',guideReset:'The guide will show again',
  shareWin:'Share',continue:'Continue',rateQ:'Enjoying Gökalp?',idea:'I have a suggestion',later:'Later',copied:'Text copied',shareText:'Gökalp: a pixel journey from sky to sky with a meteor-iron blade. A Mr. Anduv! game.',
  draft:'Version 1.0',kp:'Cappadocia',clearKp:'You rode the balloons above the fairy chimneys! Cappadocia\'s sky is open.',locked:'🔒 Clear the previous sky',next:'▶︎ Next',co:'Çolpan',gg:'Sky Lake',light:'Gravity: light',water:'Gravity: normal · water',clearCo:'You reached Çolpan\'s dawn gate! The morning star has risen.',clearGg:'The Lake Van Monster sank back into the lake! A Van cat waits for you at the gate.',vgc:'LAKE VAN MONSTER',vgcWait:'Something stirs in the lake…',yd:'Yedigen',heavy:'Gravity: heavy',clearYd:'Tepegöz has fallen! The seven stars of Yedigen are lit.',tepe:'TEPEGÖZ',tepeWait:'Tepegöz awaits!',mid:'Gravity: medium',clearUl:'Yelbegen is defeated! The seven stars of Ülker shine again.',yel:'Yelbegen awaits!',boss:'YELBEGEN',dust:'Star dust',hp:'HP',normal:'Gravity: normal',low:'Gravity: low',done:'✓ cleared',soon:'Coming soon',tk:'Temir Kazık',ay:'Ay Dede',ul:'Ülker',ulSub:'7 islands · coming soon',
  clearTk:'You reached Temir Kazık! The sky road is open.',clearAy:'You reached Hodja\'s well! The Moon is free.',gotDust:'Star dust collected',
- over1:'The road goes on!',over2:'Gökalp rises again.',over3:'A: try again',ready:'Get ready!'}};
+ over1:'The road goes on!',over2:'Gökalp rises again.',over3:'A: try again',ready:'Get ready!',meydan:'Star Road',meydanKilit:'🔒 Clear the Temir Kazık sky first',meydanSon:'You finished all 1923 parts of the Star Road!'}};
 const TIPS={
 tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube’da müzik açıkken oyuna geç, müziğin durmaz; oyunun müziği susar, efektler karışır. <b>Ayarlar › Kendi müziğim › Her zaman</b> ile oyun müziği hep kapalı kalır.',kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> kılıç`,
  golge:'<b>Güvercin:</b> Bu bir <b>Erlik gölgesi</b>! Değerse canın gider. <b>B</b> ile kılıcını savur.',
@@ -328,6 +366,9 @@ function refreshUI(){
  $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('');
  $('selDust').textContent=`✦ ${t('dust')}: ${totalDust()} / 1923`;
  const box=$('selRows');box.innerHTML='';
+ {const b=document.createElement('button');b.className='mb wrow';b.type='button';const op=!!save.cleared.tk,m=save.meydan||0;b.disabled=!op;
+  b.innerHTML=!op?`<span class="n">★ ${t('meydan')}</span><span class="s">${t('meydanKilit')}</span>`:`<span class="n">★ ${t('meydan')} · ${Math.min(m+1,MEYDAN)} / ${MEYDAN}</span><span class="s">${t(GRAVK[meydanGok(Math.min(m,MEYDAN-1))])} · ✦ ${save.meydanToz||0}</span>`;
+  b.addEventListener('click',()=>{initAudio();tone(660,.05,'square',.04);meydanBasla(Math.min(m,MEYDAN-1));});box.appendChild(b);}
  ORDER.forEach(k=>{const w=WORLDS[k],b=document.createElement('button');b.className='mb wrow';b.type='button';
   const op=isOpen(k),nx=op&&!save.cleared[k];b.disabled=!op;
   b.innerHTML=!op?`<span class="n">${t(k)}</span><span class="s">${t('locked')}</span>`:`<span class="n">${nx?t('next')+' · ':''}${t(k)}</span><span class="s">${t(GRAVK[k])} · ✦ ${save.best[k]||0}/${w.stars.length}${save.cleared[k]?' · '+t('done'):''}</span>`;
@@ -351,7 +392,11 @@ function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clear
 function goTitle(){musOn=false;state='title';['ovPause','ovSet','ovHelp','ovWin','rateBox','ovSel'].forEach(id=>$(id).hidden=true);coachHide();coachSoft=false;show('ovTitle');}
 function goMap(){musOn=false;state='title';['ovPause','ovWin','rateBox','ovTitle'].forEach(id=>$(id).hidden=true);coachHide();coachSoft=false;show('ovSel');}
 /* Tam Sürüm (G70, 1,99 $): ilk dünya (Temir Kazık) açık; sonraki dünyalar tek seferlik Tam Sürüm'le. Kilit dünya seçilirken, oyunun ortasında değil. Ortak: tam-surum.js */
-function startGame(k){initAudio();if(ORDER.indexOf(k)>0&&window.TamSurum&&TamSurum.kilitVar()){TamSurum.ac(()=>startGame(k),null,!!save.cleared.tk);return;}lives=3;hide('ovTitle');hide('ovSel');startLevel(k);}
+function startGame(k){initAudio();meydan=null;meydanCur=null;lives=3;hide('ovTitle');hide('ovSel');startLevel(k);}
+/* 38 kuralı (G146): yedi gök hikâyesi + Yıldız Yolu birlikte sayılır; Yıldız Yolu'nun n. bölümü oyunun (7+n). bölümüdür. */
+function meydanBasla(i){initAudio();i=Math.max(0,Math.min(MEYDAN-1,i));const n=HIKAYE+i+1,h=HIKAYE+(save.meydan||0)+1;
+ if(window.TamSurum&&TamSurum.kilitVar(n,h)){TamSurum.ac(()=>meydanBasla(i),null,TamSurum.sinir(h));return;}
+ meydan=i;meydanCur=meydanKur(i);lives=3;hide('ovTitle');hide('ovSel');startLevel(meydanGok(i));}
 /* ---------- rehber (ipucu kartları) ---------- */
 function coachTick(){
  if(state!=='play'||coachOn)return;
@@ -388,8 +433,8 @@ function feedback(){const body=`Gökalp ${APP_VER} · ${platformName()} · ${LAN
  location.href='mailto:'+DESTEK+'?subject='+encodeURIComponent('Gökalp · '+t('feedback'))+'&body='+encodeURIComponent(body);toast(DESTEK);}
 function askRate(){try{CAP.Plugins.InAppReview.requestReview();}catch(e){}save.rated=true;persist();}
 const rateEligible=()=>canRate()&&!save.rated&&(save.rateAsked||0)<2;
-function afterWin(){hide('ovWin');if(window.BildirimOrtak)(BildirimOrtak.basari(), window.Titresim && Titresim.basari());if(rateEligible()){save.rateAsked=(save.rateAsked||0)+1;persist();show('rateBox');}else goMap();}
-function showWin(){$('winTtl').textContent=t(lvKey);$('winTxt').textContent=t(CLEARK[lvKey])+' '+t('gotDust')+': '+levelDust+' / '+stars.length;show('ovWin');}
+function afterWin(){hide('ovWin');if(window.BildirimOrtak)(BildirimOrtak.basari(), window.Titresim && Titresim.basari());if(rateEligible()){save.rateAsked=(save.rateAsked||0)+1;persist();show('rateBox');}else if(meydan!=null&&meydan<MEYDAN-1)meydanBasla(meydan+1);else goMap();}
+function showWin(){coachHide();if(meydan!=null){$('winTtl').textContent=`${t('meydan')} · ${meydan+1} / ${MEYDAN}`;$('winTxt').textContent=(meydan===MEYDAN-1?t('meydanSon')+' ':'')+t('gotDust')+': '+levelDust+' / '+stars.length;show('ovWin');return;}$('winTtl').textContent=t(lvKey);$('winTxt').textContent=t(CLEARK[lvKey])+' '+t('gotDust')+': '+levelDust+' / '+stars.length;show('ovWin');}
 /* ---------- düğmeler ---------- */
 const on=(id,f)=>$(id).addEventListener('click',()=>{initAudio();tone(660,.05,'square',.04);f();});
 on('lTr',()=>{save.lang=LANG='tr';persist();applyLang();hide('ovLang');goTitle();});
@@ -506,8 +551,8 @@ addEventListener('resize',yerlesTekrar);addEventListener('orientationchange',yer
 
 /* ---------- oyun durumu ---------- */
 let crystals=[],bridges=[],fish=[],drops=[],hans=[],lit=[],checkX=null,movers=[],boss=null,rocks=[],bossFight=false,shake=0;
-let state='title',stateT=0,frame=0,lvKey='tk',cur=WORLDS.tk,grid=[],pl=null,foes=[],stars=[],comets=[],parts=[],dove={x:0,y:0},cam=0,titleCam=0,lives=3,levelDust=0,cometT=0;
-function startLevel(k,keep){if(!keep||k!==lvKey){lit=[];checkX=null;}lvKey=k;cur=WORLDS[k];grid=[];for(let y=0;y<15;y++)grid.push(new Array(cur.W).fill(0));
+let meydan=null,meydanCur=null,state='title',stateT=0,frame=0,lvKey='tk',cur=WORLDS.tk,grid=[],pl=null,foes=[],stars=[],comets=[],parts=[],dove={x:0,y:0},cam=0,titleCam=0,lives=3,levelDust=0,cometT=0;
+function startLevel(k,keep){if(!keep||k!==lvKey){lit=[];checkX=null;}lvKey=k;cur=(meydan!=null&&meydanCur)?meydanCur:WORLDS[k];grid=[];for(let y=0;y<15;y++)grid.push(new Array(cur.W).fill(0));
  cur.rects.forEach(([x,y,w,h])=>{for(let j=y;j<y+h&&j<15;j++)for(let i=x;i<x+w&&i<cur.W;i++)grid[j][i]=1;});
  stars=cur.stars.map(([x,y])=>({x:x*T+3,y:y*T+3,got:false}));
  foes=cur.foes.map(([x,y],i)=>({x0:x*T+2,y0:y*T+3,x:x*T+2,y:y*T+3,t:i*40,dead:false}));
@@ -627,7 +672,7 @@ function updatePlay(E){
  const tx=pl.x-pl.face*16,ty=pl.y-18+Math.sin(frame*.1)*3;dove.x+=(tx-dove.x)*.08;dove.y+=(ty-dove.y)*.08;
  updateBoss(pb,sb);if(state!=='play')return;
  cam=Math.max(bossFight?cur.boss.arena*T:0,Math.min(pl.x-W*.42,cur.W*T-W));
- if(pl.x+pl.w>=cur.goal*T&&(!boss||boss.dead)){state='clear';stateT=0;musOn=false;pl.vx=0;save.cleared[lvKey]=true;save.best[lvKey]=Math.max(save.best[lvKey]||0,levelDust);persist();SFX.clear();burst(cur.goal*T+8,13*T-100,'#f0c040',24);}
+ if(pl.x+pl.w>=cur.goal*T&&(!boss||boss.dead)){state='clear';stateT=0;musOn=false;pl.vx=0;if(meydan!=null){save.meydan=Math.max(save.meydan||0,meydan+1);save.meydanToz=(save.meydanToz||0)+levelDust;}else{save.cleared[lvKey]=true;save.best[lvKey]=Math.max(save.best[lvKey]||0,levelDust);}persist();SFX.clear();burst(cur.goal*T+8,13*T-100,'#f0c040',24);}
  coachTick();
 }
 function update(){frame++;
