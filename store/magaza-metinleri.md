@@ -25,6 +25,8 @@ Bir Mr. Anduv! yapımıdır.
 **Anahtar kelimeler (App Store, 100 karakter):**
 retro,piksel,platform,aksiyon,kılıç,uzay,yerçekimi,8bit,klasik,macera,arcade,zıplama,destan,masal
 
+**Yenilikler (1.1.1):** Yıldız Yolu: Temir Kazık göğü bitince açılan 1923 bölümlük yol (yedi göklük hikâye aynen sürer). Kılıç, vuruş ve akçe için gerçek ses kayıtları. Ayarlar'da Müzik ve Ses efektleri ayrı ayrı açılıp kapanır: kendi müziğini dinlerken oyunun müziğini kapatabilirsin. İlk 38 bölüm ücretsiz.
+
 **Yenilikler (1.1.0):** Yıldız Yolu: Temir Kazık göğü bitince açılan 1923 bölümlük yol (yedi göklük hikâye aynen sürer). Her bölümde yeni bir dizilim, Temir Kazık, Ay, Ülker ve Çolpan göklerinde; zorluk yavaş yavaş artar. İlk 38 bölüm ücretsiz.
 
 **Yenilikler (1.0.0):** İlk sürüm: Temir Kazık ve Ay Dede dünyaları, kılıçla dövüş, yıldız tozu.
@@ -51,6 +53,8 @@ A Mr. Anduv! game.
 
 **Keywords (App Store, 100 chars):**
 retro,pixel,platformer,action,sword,space,gravity,8bit,classic,adventure,arcade,jump,legend,myth
+
+**What's new (1.1.1):** Star Road: a 1923-part road that opens after the Temir Kazık sky (the seven-sky story stays as it is). Real recordings for sword, hit and coin sounds. Music and sound effects now switch on and off separately in Settings, so you can play with your own music. The first 38 chapters are free.
 
 **What's new (1.1.0):** Star Road: a 1923-part road that opens after the Temir Kazık sky (the seven-sky story stays as it is). A new layout in every part across the Temir Kazık, Moon, Pleiades and Venus skies, slowly getting harder. The first 38 chapters are free.
 
