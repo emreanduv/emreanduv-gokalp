@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js?v=5"></script><script src="his.js"></script>
+<head><script src="ses-kurtarici.js?v=6"></script><script src="ses-ayar.js"></script><script src="his.js"></script>
 <script src="titresim.js"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -251,7 +251,9 @@ const totalDust=()=>ORDER.reduce((a,k)=>a+(save.best[k]||0),0);
 /* ---------- ses ---------- */
 let AC=null,master=null;
 function initAudio(){if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);}catch(e){AC=null;}}
-function noteAt(f,t0,d,type,v,slide){if(!AC||!save.sound)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+.02);}
+// Ayarlar › Müzik / Ses efektleri ayrı ayrı kapanır (ortak ses-ayar.js, G150); müzik çalınırken muzikCal=true
+let muzikCal=false;const sesIzin=()=>!window.SesAyar||(muzikCal?SesAyar.muzik():SesAyar.efekt());
+function noteAt(f,t0,d,type,v,slide){if(!AC||!save.sound||!sesIzin())return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+.02);}
 function tone(f,d,type='square',v=.1,slide=0,delay=0){if(!AC)return;noteAt(f,AC.currentTime+delay,d,type,v,slide);}
 const SFX={jump:()=>tone(300,.15,'square',.06,300),slash:()=>tone(900,.1,'sawtooth',.05,-700),coin:()=>{tone(988,.06,'square',.06);tone(1319,.16,'square',.06,0,.06);},
  hit:()=>tone(220,.16,'square',.09,-150),hurt:()=>tone(240,.3,'sawtooth',.07,-160),die:()=>[440,370,311,293].forEach((f,i)=>tone(f,.18,'triangle',.1,0,i*.16)),
@@ -266,8 +268,8 @@ const MELS={kp:['G4',0,'A4','B4','D5',0,'B4','A4','G4',0,'E4',0,'D4','E4','G4',0
  ay:['A4',0,0,'E4','A4',0,'C5',0,'B4',0,'G4',0,'E4',0,0,0,'F4',0,0,'C4','F4',0,'A4',0,'G4',0,'E4',0,'D4',0,0,0]};
 let musOn=false,musStep=0,musNext=0;
 function startMusic(){if(!AC)return;musOn=true;musStep=0;musNext=AC.currentTime+.05;}
-function musicTick(){if(window.SesKurtarici&&SesKurtarici.disMuzik&&SesKurtarici.disMuzik())return;if(!AC||!musOn||!save.sound||uiPaused())return;const ML=MELS[lvKey]||MELS.tk,st=lvKey==='ay'?.24:.2;if(musNext<AC.currentTime)musNext=AC.currentTime+.02;
- while(musNext<AC.currentTime+.2){const n=ML[musStep%ML.length];if(n)noteAt(NT[n],musNext,st*.9,'triangle',.05);if(musStep%4===0)noteAt(73.42,musNext,st*1.8,'square',.02);musStep++;musNext+=st;}}
+function musicTick(){if(window.SesKurtarici&&SesKurtarici.disMuzik&&SesKurtarici.disMuzik())return;if(window.SesAyar&&!SesAyar.muzik())return;if(!AC||!musOn||!save.sound||uiPaused())return;const ML=MELS[lvKey]||MELS.tk,st=lvKey==='ay'?.24:.2;if(musNext<AC.currentTime)musNext=AC.currentTime+.02;
+ muzikCal=true;try{while(musNext<AC.currentTime+.2){const n=ML[musStep%ML.length];if(n)noteAt(NT[n],musNext,st*.9,'triangle',.05);if(musStep%4===0)noteAt(73.42,musNext,st*1.8,'square',.02);musStep++;musNext+=st;}}finally{muzikCal=false;}}
 
 /* ---------- dil (her açılışta ilk ekranda sorulur) ---------- */
 const APP_VER='0.6.0';
@@ -286,7 +288,7 @@ en:{share:'Tell a friend',subtitle:'A hero among the stars',map:'Sky Map',help:'
  clearTk:'You reached Temir Kazık! The sky road is open.',clearAy:'You reached Hodja\'s well! The Moon is free.',gotDust:'Star dust collected',
  over1:'The road goes on!',over2:'Gökalp rises again.',over3:'A: try again',ready:'Get ready!'}};
 const TIPS={
-tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube’da müzik açıkken oyuna geç, müziğin durmaz; oyunun müziği susar, efektler karışır. <b>Ayarlar › Kendi müziğim › Her zaman</b> ile oyun müziği hep kapalı kalır.',kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> kılıç`,
+tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube dinlerken oynamak için <b>Ayarlar › Müzik › Kapalı</b> de; oyunun müziği susar, efektler müziğinle karışır.',kontrol:`<b>${AR_L} ${AR_R}</b> yürü · <b>A</b> zıpla (basılı tut: daha yüksek) · <b>B</b> kılıç`,
  golge:'<b>Güvercin:</b> Bu bir <b>Erlik gölgesi</b>! Değerse canın gider. <b>B</b> ile kılıcını savur.',
  kuyruk:'<b>Kuyruklu yıldız</b> gökten iniyor! Yolundan çekil ya da kılıçla parçala.',
  toz:'<b>Yıldız tozu</b>: topla! Bütün gök yolunda 1923 tane var.',
@@ -301,7 +303,7 @@ tr:{muzik:'<b>Kendi müziğin:</b> Spotify ya da YouTube’da müzik açıkken o
  han:'<b>Han ateşi</b>: yak! Düşersen son yaktığın ateşten başlarsın. Yedisi yanınca Yedigen\'in yıldızları da yanar.',
  tepegoz:'<b>Güvercin:</b> <b>Tepegöz</b>! Kılıç bedenine işlemez. Hücum edip duvara çarpınca sersemler, başı eğilir: o an tek gözüne vur!',
  yelbegen:'<b>Güvercin:</b> <b>Yelbegen</b>! Başlarına kılıçla vur, her başa iki darbe. Attığı kayalara dikkat, kılıçla da kırılırlar.'},
-en:{muzik:'<b>Your own music:</b> start Spotify or YouTube, then switch to the game and your music keeps playing; the game music goes quiet, effects mix in. <b>Settings › My own music › Always</b> keeps it off for good.',kontrol:`<b>${AR_L} ${AR_R}</b> walk · <b>A</b> jump (hold: higher) · <b>B</b> sword`,
+en:{muzik:'<b>Your own music:</b> to play while listening to Spotify or YouTube, set <b>Settings › Music › Off</b>; the game music goes quiet and the effects mix with your music.',kontrol:`<b>${AR_L} ${AR_R}</b> walk · <b>A</b> jump (hold: higher) · <b>B</b> sword`,
  golge:'<b>Dove:</b> That\'s an <b>Erlik shade</b>! Its touch hurts. Swing your sword with <b>B</b>.',
  kuyruk:'A <b>comet</b> is falling! Dodge it or smash it with your sword.',
  toz:'<b>Star dust</b>: collect it! There are 1923 along the sky road.',
@@ -323,7 +325,7 @@ const seen=k=>save.rh.includes(k);
 function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t);});refreshUI();}
 function refreshUI(){
  $('bMusic').textContent=save.sound?'♪':'✕';
- $('setLang').textContent=t('langBtn');$('setSound').textContent=save.sound?t('soundOn'):t('soundOff');{const k=window.SesKurtarici;$('setDisMz').hidden=!(k&&k.disMuzikAyar);if(k&&k.disMuzikAyar)$('setDisMz').textContent=k.disMuzikAyar()==='acik'?t('mzHep'):t('mzOto');}
+ $('setLang').textContent=t('langBtn');$('setSound').textContent=save.sound?t('soundOn'):t('soundOff');$('setDisMz').hidden=true;
  $('setErase').textContent=eraseArm?t('eraseSure'):t('erase');$('setRate').hidden=!canRate();
  $('helpList').innerHTML=TIP_ORDER.map(k=>`<div class="it">${TIPS[LANG][k]}</div>`).join('');
  $('selDust').textContent=`✦ ${t('dust')}: ${totalDust()} / 1923`;
@@ -1008,6 +1010,6 @@ function boot(){applyLang();yerlesTekrar();show('ovLang');requestAnimationFrame(
 </script>
 <script>/* çevrimdışı: GitHub Pages'te bir kez açılınca uçakta da oynanır */if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.Capacitor&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
-<script src="bildirim-ortak.js"></script><script src="tam-surum.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
+<script>window.SesAyar&&SesAyar.kur({ayarSatiri:'#setSound'});</script><script src="bildirim-ortak.js"></script><script src="tam-surum.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
 </body>
 </html>
