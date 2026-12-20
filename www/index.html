@@ -76,7 +76,7 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image
 </head>
 <body>
 <div id="frame"><div id="screen">
-  <canvas id="cv"></canvas>
+  <canvas id="cv"></canvas><button id="bPause" type="button" hidden aria-label="Mola / Pause" style="position:absolute;right:6px;top:7%;width:44px;height:44px;background:#12142acc;color:white;border:1px solid #b8902e;border-radius:10px">❚❚</button>
   <div id="ovLang" class="ov dim" hidden>
     <h2>Dil · Language</h2>
     <button class="mb" id="lTr" type="button">Türkçe</button>
@@ -269,7 +269,7 @@ function meydanKur(i){
     do{gap=ri(1,1+Math.floor(3*d+r()*1.5));up=ri(-2,Math.min(3,1+Math.floor(2*d)));if(row-up<7)up=row-7;if(row-up>13)up=row-13;tries++;}
     while(!asilir(k,gap,up)&&tries<30);
     if(!asilir(k,gap,up)){gap=1;up=0;}
-    for(let s2=0;s2<3&&gap>1;s2++)stars.push([x+Math.floor(gap/2),row-up-3-s2%2]);
+    for(let s2=0;s2<3&&gap>1;s2++)stars.push([x+Math.floor(gap/2),row-up-2-s2]);
     x+=gap;row-=up;
     const len=Math.max(3,ri(Math.max(3,Math.round(7-3*d)),Math.round(10-3*d)));
     rects.push([x,row,len,15-row]);
@@ -278,8 +278,8 @@ function meydanKur(i){
     x+=len;
   }
   // son düzlük ve hedef: aşılabilir son boşluk
-  let g2=ri(1,2);while(g2>0&&!asilir(k,g2,13-row))g2--;
-  if(13-row>0&&!asilir(k,g2,13-row)){rects.push([x,row,W-x,15-row]);}else{x+=g2;rects.push([x,13,Math.max(10,W-x),2]);}
+  let g2=ri(1,2);while(g2>0&&!asilir(k,g2,row-13))g2--;
+  x+=g2;rects.push([x,13,Math.max(10,W-x),2]);
   const WW=Math.max(W,x+10);
   return{grav:w.grav,jump:w.jump,W:WW,goal:WW-3,rects,stars,foes,cometV:w.cometV,meydan:i};
 }
@@ -397,11 +397,11 @@ function toggleMenu(force){const open=force!==undefined?force:!vis('ovPause');if
 function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200);}
 function goTitle(){musOn=false;state='title';['ovPause','ovSet','ovHelp','ovWin','rateBox','ovSel'].forEach(id=>$(id).hidden=true);coachHide();coachSoft=false;show('ovTitle');}
 function goMap(){musOn=false;state='title';['ovPause','ovWin','rateBox','ovTitle'].forEach(id=>$(id).hidden=true);coachHide();coachSoft=false;show('ovSel');}
-/* Tam Sürüm (G70, 1,99 $): ilk dünya (Temir Kazık) açık; sonraki dünyalar tek seferlik Tam Sürüm'le. Kilit dünya seçilirken, oyunun ortasında değil. Ortak: tam-surum.js */
+/* Hikâye gökleri sırayla açılır. Tam Sürüm sınırı Yıldız Yolu girişinde uygulanır. */
 function startGame(k){initAudio();meydan=null;meydanCur=null;lives=3;hide('ovTitle');hide('ovSel');startLevel(k);}
 /* 38 kuralı (G146): yedi gök hikâyesi + Yıldız Yolu birlikte sayılır; Yıldız Yolu'nun n. bölümü oyunun (7+n). bölümüdür. */
 function meydanBasla(i){initAudio();i=Math.max(0,Math.min(MEYDAN-1,i));const n=HIKAYE+i+1,h=HIKAYE+(save.meydan||0)+1;
- if(window.TamSurum&&TamSurum.kilitVar(n,h)){TamSurum.ac(()=>meydanBasla(i),null,TamSurum.sinir(h));return;}
+ if(window.TamSurum&&TamSurum.kilitVar(n,h)){TamSurum.ac(()=>meydanBasla(i),goMap,TamSurum.sinir(h));return;}
  meydan=i;meydanCur=meydanKur(i);lives=3;hide('ovTitle');hide('ovSel');startLevel(meydanGok(i));}
 /* ---------- rehber (ipucu kartları) ---------- */
 function coachTick(){
@@ -448,7 +448,7 @@ on('lEn',()=>{save.lang=LANG='en';persist();applyLang();hide('ovLang');goTitle()
 on('bMap',()=>{hide('ovTitle');show('ovSel');});on('sBack',()=>{hide('ovSel');goTitle();});
 on('bHelp',()=>{retTo=null;show('ovHelp');});on('bSet',()=>{retTo=null;show('ovSet');});
 on('bShare',()=>shareGame());on('bMusic',()=>{save.sound=!save.sound;persist();refreshUI();});
-on('pRes',()=>toggleMenu(false));on('pRestart',()=>{toggleMenu(false);startLevel(lvKey);});
+on("bPause",()=>toggleMenu(true));on('pRes',()=>toggleMenu(false));on('pRestart',()=>{toggleMenu(false);startLevel(lvKey);});
 on('pHelp',()=>{retTo='ovPause';hide('ovPause');show('ovHelp');});on('pSet',()=>{retTo='ovPause';hide('ovPause');show('ovSet');});
 on('pMap',()=>goMap());on('pHome',()=>goTitle());
 on('setLang',()=>{LANG=LANG==='tr'?'en':'tr';save.lang=LANG;persist();applyLang();});
@@ -1050,7 +1050,7 @@ drawCard=function(){g=ctx;g.fillStyle=rg(W/2,VH/2,10,W,['#141c44','#05081a']);g.
 /* ---------- döngü ---------- */
 let acc=0,last=performance.now();
 function loop(now){requestAnimationFrame(loop);girisTick();let dt=now-last;last=now;if(dt>100)dt=100;acc+=dt;
- while(acc>=1000/60){acc-=1000/60;if(!uiPaused()&&!His.durdu())update();}
+ while(acc>=1000/60){acc-=1000/60;if(!uiPaused()&&!His.durdu())update();} $("bPause").hidden=uiPaused()||!(state==="play"||state==="intro");
  draw();musicTick();}
 window.__gokalp={get state(){return state;},get pl(){return pl;},get boss(){return boss;},get hans(){return hans;},get movers(){return movers;},startGame,inp,kaynak,get save(){return save;}};
 function boot(){applyLang();yerlesTekrar();show('ovLang');requestAnimationFrame(loop);}
