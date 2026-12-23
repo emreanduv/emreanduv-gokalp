@@ -1,0 +1,423 @@
+{
+ "kok": "../..",
+ "cikti": "store/tanitim/cikti",
+ "tema": {
+  "arka": "radial-gradient(ellipse at 50% 0%,#2a3d8f 0%,#141d4d 55%,#070a20 100%)",
+  "baslik": "#ffe7a1",
+  "metin": "#cdd8ff",
+  "imza": "#9aa8e0",
+  "cerceve": "#e3b85a",
+  "golge": "#05081a",
+  "baslikYazi": "Barlow Condensed",
+  "metinYazi": "Barlow Condensed",
+  "baslikKalin": 800
+ },
+ "yazi": [
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   800,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-800-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-500-normal.woff2"
+  ],
+  [
+   "Barlow Condensed",
+   600,
+   "store/tanitim/yazi/barlow-condensed-latin-ext-500-normal.woff2"
+  ]
+ ],
+ "kareler": [
+  {
+   "ad": "k00",
+   "tr": [
+    "Yıldızlar arasında bir alp",
+    "Klasik kumandayla gökyüzünde macera"
+   ],
+   "en": [
+    "An alp among the stars",
+    "A sky adventure with a classic controller"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-ipad-1-baslik.png"
+    }
+   }
+  },
+  {
+   "ad": "k01",
+   "tr": [
+    "Gök Haritası",
+    "Temir Kazık'tan Çolpan'a, her yıldızın kendi yerçekimi"
+   ],
+   "en": [
+    "The Sky Map",
+    "From the Pole Star to Venus, each with its own gravity"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-ipad-2-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k02",
+   "tr": [
+    "Ay Dede'de hafif adımlar",
+    "Az yerçekimi, uzun sıçrayışlar"
+   ],
+   "en": [
+    "Light steps on the Moon",
+    "Low gravity, long jumps"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-ipad-3-ay.png"
+    }
+   }
+  },
+  {
+   "ad": "k03",
+   "tr": [
+    "Çolpan'ın kızıl göğü",
+    "Kayan yıldızlardan kaç, tozu topla"
+   ],
+   "en": [
+    "Under Venus's red sky",
+    "Dodge shooting stars, collect stardust"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-ipad-4-co.png"
+    }
+   }
+  },
+  {
+   "ad": "k04",
+   "tr": [
+    "Buzlu göller, karlı dağlar",
+    "Her dünya yeni bir engel"
+   ],
+   "en": [
+    "Frozen lakes, snowy peaks",
+    "Every world brings a new obstacle"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-ipad-5-gg.png"
+    }
+   }
+  },
+  {
+   "ad": "k05",
+   "tr": [
+    "Ülker'in altında gece",
+    "1923 basamak, ilk 38'i ücretsiz"
+   ],
+   "en": [
+    "A night under the Pleiades",
+    "1923 levels, the first 38 free"
+   ],
+   "ham": {
+    "ipad-13": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-ipad-6-ul.png"
+    }
+   }
+  },
+  {
+   "ad": "k06",
+   "tr": [
+    "Yıldızlar arasında bir alp",
+    "Klasik kumandayla gökyüzünde macera"
+   ],
+   "en": [
+    "An alp among the stars",
+    "A sky adventure with a classic controller"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-iphone-1-baslik.png"
+    }
+   }
+  },
+  {
+   "ad": "k07",
+   "tr": [
+    "Gök Haritası",
+    "Temir Kazık'tan Çolpan'a, her yıldızın kendi yerçekimi"
+   ],
+   "en": [
+    "The Sky Map",
+    "From the Pole Star to Venus, each with its own gravity"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-iphone-2-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k08",
+   "tr": [
+    "Ay Dede'de hafif adımlar",
+    "Az yerçekimi, uzun sıçrayışlar"
+   ],
+   "en": [
+    "Light steps on the Moon",
+    "Low gravity, long jumps"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-iphone-3-ay.png"
+    }
+   }
+  },
+  {
+   "ad": "k09",
+   "tr": [
+    "Çolpan'ın kızıl göğü",
+    "Kayan yıldızlardan kaç, tozu topla"
+   ],
+   "en": [
+    "Under Venus's red sky",
+    "Dodge shooting stars, collect stardust"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-iphone-4-co.png"
+    }
+   }
+  },
+  {
+   "ad": "k10",
+   "tr": [
+    "Buzlu göller, karlı dağlar",
+    "Her dünya yeni bir engel"
+   ],
+   "en": [
+    "Frozen lakes, snowy peaks",
+    "Every world brings a new obstacle"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-iphone-5-gg.png"
+    }
+   }
+  },
+  {
+   "ad": "k11",
+   "tr": [
+    "Ülker'in altında gece",
+    "1923 basamak, ilk 38'i ücretsiz"
+   ],
+   "en": [
+    "A night under the Pleiades",
+    "1923 levels, the first 38 free"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "en": "store/tanitim/ham/store__screenshots-ios__en-iphone-6-ul.png"
+    }
+   }
+  },
+  {
+   "ad": "k12",
+   "tr": [
+    "Yıldızlar arasında bir alp",
+    "Klasik kumandayla gökyüzünde macera"
+   ],
+   "en": [
+    "An alp among the stars",
+    "A sky adventure with a classic controller"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-ipad-1-baslik.png"
+    }
+   }
+  },
+  {
+   "ad": "k13",
+   "tr": [
+    "Gök Haritası",
+    "Temir Kazık'tan Çolpan'a, her yıldızın kendi yerçekimi"
+   ],
+   "en": [
+    "The Sky Map",
+    "From the Pole Star to Venus, each with its own gravity"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-ipad-2-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k14",
+   "tr": [
+    "Ay Dede'de hafif adımlar",
+    "Az yerçekimi, uzun sıçrayışlar"
+   ],
+   "en": [
+    "Light steps on the Moon",
+    "Low gravity, long jumps"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-ipad-3-ay.png"
+    }
+   }
+  },
+  {
+   "ad": "k15",
+   "tr": [
+    "Çolpan'ın kızıl göğü",
+    "Kayan yıldızlardan kaç, tozu topla"
+   ],
+   "en": [
+    "Under Venus's red sky",
+    "Dodge shooting stars, collect stardust"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-ipad-4-co.png"
+    }
+   }
+  },
+  {
+   "ad": "k16",
+   "tr": [
+    "Buzlu göller, karlı dağlar",
+    "Her dünya yeni bir engel"
+   ],
+   "en": [
+    "Frozen lakes, snowy peaks",
+    "Every world brings a new obstacle"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-ipad-5-gg.png"
+    }
+   }
+  },
+  {
+   "ad": "k17",
+   "tr": [
+    "Ülker'in altında gece",
+    "1923 basamak, ilk 38'i ücretsiz"
+   ],
+   "en": [
+    "A night under the Pleiades",
+    "1923 levels, the first 38 free"
+   ],
+   "ham": {
+    "ipad-13": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-ipad-6-ul.png"
+    }
+   }
+  },
+  {
+   "ad": "k18",
+   "tr": [
+    "Yıldızlar arasında bir alp",
+    "Klasik kumandayla gökyüzünde macera"
+   ],
+   "en": [
+    "An alp among the stars",
+    "A sky adventure with a classic controller"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-iphone-1-baslik.png"
+    }
+   }
+  },
+  {
+   "ad": "k19",
+   "tr": [
+    "Gök Haritası",
+    "Temir Kazık'tan Çolpan'a, her yıldızın kendi yerçekimi"
+   ],
+   "en": [
+    "The Sky Map",
+    "From the Pole Star to Venus, each with its own gravity"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-iphone-2-harita.png"
+    }
+   }
+  },
+  {
+   "ad": "k20",
+   "tr": [
+    "Ay Dede'de hafif adımlar",
+    "Az yerçekimi, uzun sıçrayışlar"
+   ],
+   "en": [
+    "Light steps on the Moon",
+    "Low gravity, long jumps"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-iphone-3-ay.png"
+    }
+   }
+  },
+  {
+   "ad": "k21",
+   "tr": [
+    "Çolpan'ın kızıl göğü",
+    "Kayan yıldızlardan kaç, tozu topla"
+   ],
+   "en": [
+    "Under Venus's red sky",
+    "Dodge shooting stars, collect stardust"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-iphone-4-co.png"
+    }
+   }
+  },
+  {
+   "ad": "k22",
+   "tr": [
+    "Buzlu göller, karlı dağlar",
+    "Her dünya yeni bir engel"
+   ],
+   "en": [
+    "Frozen lakes, snowy peaks",
+    "Every world brings a new obstacle"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-iphone-5-gg.png"
+    }
+   }
+  },
+  {
+   "ad": "k23",
+   "tr": [
+    "Ülker'in altında gece",
+    "1923 basamak, ilk 38'i ücretsiz"
+   ],
+   "en": [
+    "A night under the Pleiades",
+    "1923 levels, the first 38 free"
+   ],
+   "ham": {
+    "iphone-6.9-yatay": {
+     "tr": "store/tanitim/ham/store__screenshots-ios__tr-iphone-6-ul.png"
+    }
+   }
+  }
+ ]
+}
