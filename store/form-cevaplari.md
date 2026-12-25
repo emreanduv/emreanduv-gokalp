@@ -24,7 +24,7 @@
 
 ## Google Play → Kapalı test
 - Kanal: "Kapalı test – Alpha"
-- Test kullanıcıları: emreanduvart@gmail.com, muhammettanir1@gmail.com, melikebayramcavus@gmail.com 
+- Test kullanıcıları: test ekibi (adresler depoda durmaz: Play Console › "Mr. Anduv! Testçiler" listesi) 
 - Ücretli uygulamada test kullanıcıları ücret ödemez (lisanslı test kullanıcısı olarak eklenirler).
 
 ## App Store Connect
@@ -34,7 +34,7 @@
 - **Yaş derecesi anketi:** Çizgi film / fantastik şiddet: Seyrek/hafif. Diğerleri: Yok. Beklenen: 9+
 - **Uygulama gizliliği:** Data Not Collected
 - **Şifreleme (Export Compliance):** Info.plist'te `ITSAppUsesNonExemptEncryption = false`, ek belge gerekmez
-- **TestFlight test kullanıcıları:** emreanduv@hotmail.com, zeynepbayramcavus@icloud.com, mbayramcavus@icloud.com, mebayramcavus@icloud.com
+- **TestFlight test kullanıcıları:** test ekibi (adresler depoda durmaz: App Store Connect › "Mr. Anduv! Testçileri")
 
 ## Steam (Steamworks)
 - Steam Direct ücreti: uygulama başına 100 $ (oyun 1000 $ brüt kazanınca geri ödenir)
