@@ -13,7 +13,7 @@ Gökalp göktaşı demirinden kılıcını kuşanıp gök haritasında dünyadan
 | Audience | Her yaş, gündelik oyuncu; Türkçe + İngilizce |
 | Platforms and input | iOS, Android, (Steam, Quest uygun olanlarda) · Klasik kumanda; oyun kolu; WASD/oklar |
 | Session | Dünya 5–10 dk |
-| Engine | Web (tuval) tek dosya + Capacitor; ayrıca `unity/` ve `unreal/` iskeleti (G115) |
+| Engine | Web (tuval) tek dosya + Capacitor |
 | Scope | Yayında / yayına hazırlanıyor; 1,99 $ (ücretsiz indirme + oyun içinde Tam Sürüm) |
 | References | 8 bit aksiyon-platform oyunları |
 
