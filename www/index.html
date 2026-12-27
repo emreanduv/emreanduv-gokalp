@@ -5,7 +5,7 @@
 <meta charset="utf-8"><script src="esitle.js?v=2"></script><script>/* Kayıt eşitleme penceresi (G84): oyunun dili ve ilerleme satırı. Açılamayan kayıt en düşük sayılır, öne seçilmez. */
 window.ESITLE_SORULAN=/^gokalp_v1$/;window.ESITLE_DIL=()=>JSON.parse(localStorage.getItem('gokalp_v1')||'{}').lang||navigator.language;
 window.ESITLE_OZET=(k,d)=>{const e=d==='en',v=k['gokalp_v1'];let s;try{s=JSON.parse(v)}catch(h){}if(!s||typeof s!=='object')return{metin:v?(e?'Unreadable save':'Açılamayan kayıt'):'',puan:-1};
-const g=Object.values(s.cleared||{}).filter(Boolean).length,m=s.meydan||0,t=Object.values(s.best||{}).reduce((a,b)=>a+(+b||0),0)+(s.meydanToz||0);return{metin:g+(e?'/7 skies':'/7 gök')+(m?(e?' · Star Road ':' · Yıldız Yolu ')+m+' / 1923':'')+' · ✦ '+t,puan:m*1e3+g*5e3+t}};</script>
+const g=Object.values(s.cleared||{}).filter(Boolean).length,m=s.meydan||0,t=Object.values(s.best||{}).reduce((a,b)=>a+(+b||0),0)+(s.meydanToz||0);return{metin:g+(e?'/7 skies':'/7 gök')+(m?(e?' · Star Road ':' · Yıldız Yolu ')+m+' / 1923':'')+' · ✦ '+t,puan:(m+g*5)*1e5+t}};</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Gökalp</title>
 <style>
